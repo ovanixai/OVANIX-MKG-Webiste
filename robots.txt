@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ovanix-mkg-webiste.vercel.app/sitemap.xml
+Sitemap: https://gestionmkg.ca/sitemap.xml

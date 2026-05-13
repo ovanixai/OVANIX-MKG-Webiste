@@ -1,32 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://ovanix-mkg-webiste.vercel.app/</loc>
+    <loc>https://gestionmkg.ca/</loc>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://ovanix-mkg-webiste.vercel.app/nos-franchises/thaizone/</loc>
+    <loc>https://gestionmkg.ca/nos-franchises/thaizone/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://ovanix-mkg-webiste.vercel.app/nos-franchises/yuzu-sushi/</loc>
+    <loc>https://gestionmkg.ca/nos-franchises/yuzu-sushi/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://ovanix-mkg-webiste.vercel.app/realisations/</loc>
+    <loc>https://gestionmkg.ca/realisations/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://ovanix-mkg-webiste.vercel.app/notre-equipe/</loc>
+    <loc>https://gestionmkg.ca/notre-equipe/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://ovanix-mkg-webiste.vercel.app/carrieres/</loc>
+    <loc>https://gestionmkg.ca/carrieres/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
