@@ -14,14 +14,16 @@
   <meta property="og:url" content="https://gestionmkg.ca/">
   <meta property="og:title" content="Gestion MKG — Restauration · Franchise · Québec">
   <meta property="og:description" content="Expertise et passion dans la gestion de franchises renommées au Québec.">
-  <meta property="og:image" content="https://gestionmkg.ca/brand_assets/metadata%20image.png">
+  <meta property="og:image" content="https://gestionmkg.ca/brand_assets/og-gestion-mkg.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://gestionmkg.ca/">
   <meta name="twitter:title" content="Gestion MKG — Restauration · Franchise · Québec">
   <meta name="twitter:description" content="Expertise et passion dans la gestion de franchises renommées au Québec.">
-  <meta name="twitter:image" content="https://gestionmkg.ca/brand_assets/metadata%20image.png">
+  <meta name="twitter:image" content="https://gestionmkg.ca/brand_assets/og-gestion-mkg.jpg">
 
   <!-- Favicon -->
   <link rel="icon" type="image/x-icon" href="/brand_assets/favicons/favicon.ico">
@@ -29,6 +31,7 @@
   <link rel="apple-touch-icon" href="/brand_assets/favicons/apple-touch-icon.png">
 
   <link rel="canonical" href="https://gestionmkg.ca/">
+  <link rel="preload" as="image" href="/brand_assets/videos/hero-sushi-mkg-poster.webp" fetchpriority="high">
   <link rel="alternate" hreflang="fr-CA" href="https://gestionmkg.ca/">
   <link rel="alternate" hreflang="x-default" href="https://gestionmkg.ca/">
 
@@ -41,15 +44,16 @@
     "@context": "https://schema.org",
     "@type": "Organization",
     "name": "Gestion MKG",
-    "url": "https://gestionmkg.ca",
-    "logo": "https://gestionmkg.ca/brand_assets/logos/MKG%20Logo.png",
+    "url": "https://gestionmkg.ca/",
+    "logo": "https://gestionmkg.ca/brand_assets/logos/mkg-logo-512.png",
     "description": "Gestion MKG est le leader québécois en gestion de franchises de restauration. Thaïzone et Yuzu Sushi — excellence opérationnelle et humaine au Québec.",
+    "email": "admin@gestionmkg.ca",
+    "areaServed": { "@type": "State", "name": "Québec" },
     "address": {
       "@type": "PostalAddress",
       "addressCountry": "CA",
       "addressRegion": "QC"
-    },
-    "sameAs": []
+    }
   }
   </script>
 
@@ -915,12 +919,12 @@
     }
     #preloader.exit {
       transform: translateY(-100%);
-      transition: transform 0.9s cubic-bezier(0.76, 0, 0.24, 1);
+      transition: transform 0.5s cubic-bezier(0.76, 0, 0.24, 1);
     }
     #preloader-logo {
       width: clamp(200px, 28vw, 360px);
       clip-path: inset(0 100% 0 0);
-      transition: clip-path 0.85s cubic-bezier(0.76, 0, 0.24, 1);
+      transition: clip-path 0.6s cubic-bezier(0.76, 0, 0.24, 1);
       filter: drop-shadow(0 1px 8px rgba(212, 165, 71, 0.3))
               drop-shadow(0 0px 1px rgba(255, 235, 180, 0.6));
     }
@@ -944,7 +948,7 @@
 
   <!-- ─── PRELOADER ─── -->
   <div id="preloader" aria-hidden="true">
-    <img id="preloader-logo" src="brand_assets/logos/MKG Logo.png" alt="Gestion MKG" />
+    <img id="preloader-logo" src="brand_assets/logos/mkg-logo.webp" alt="Gestion MKG" />
   </div>
 
   <script>
@@ -956,7 +960,8 @@
 
       var hasPlayed = sessionStorage.getItem('mkgPreloaderPlayed');
 
-      if (hasPlayed) {
+      var reduit = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (hasPlayed || reduit) {
         /* Returning visitor within same session — skip entirely */
         preloader.remove();
         window._preloaderSkipped = true;
@@ -974,10 +979,10 @@
         });
       });
 
-      /* Phase 3: Slide overlay up smoothly (0.9s)
-         Timeline: 0.85s wipe + 1.35s hold = 2.2s */
+      /* Phase 3: Slide overlay up (0.5s)
+         Timeline: 0.6s wipe + 0.2s hold = 0.8s, 1.3s in all (was 3.1s) */
       setTimeout(function () {
-        preloader.classList.add('exit');  /* translateY(-100%), 0.9s */
+        preloader.classList.add('exit');  /* translateY(-100%), 0.5s */
 
         /* Synchronize hero entrance with slide start */
         if (typeof window.triggerHeroEntrance === 'function') {
@@ -989,8 +994,8 @@
           preloader.remove();
           document.body.style.overflow = '';
           sessionStorage.setItem('mkgPreloaderPlayed', '1');
-        }, 900);
-      }, 2200);
+        }, 500);
+      }, 800);
     })();
   </script>
 
@@ -998,7 +1003,7 @@
   <!-- ═══ NAVIGATION ═══ -->
   <nav id="main-nav">
     <div class="nav-inner">
-      <a href="#"><img src="brand_assets/logos/MKG Logo.png" alt="Gestion MKG" class="nav-logo"></a>
+      <a href="/"><img src="brand_assets/logos/mkg-logo.webp" alt="Gestion MKG" class="nav-logo"></a>
       <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
         <span></span><span></span><span></span>
       </button>
@@ -1036,9 +1041,9 @@
   <!-- ═══ HERO ═══ -->
   <section id="hero">
     <video id="hero-video"
-      src="brand_assets/videos/sushi video test.mp4"
-      autoplay muted loop playsinline
-      poster="https://placehold.co/1920x1080/111111/111111">
+      src="brand_assets/videos/hero-sushi-mkg.mp4"
+      autoplay muted loop playsinline preload="auto"
+      poster="brand_assets/videos/hero-sushi-mkg-poster.webp">
     </video>
     <div id="hero-overlay"></div>
 
@@ -1145,7 +1150,7 @@
       <div id="quote-img-col">
         <div id="quote-portrait-frame">
           <img id="quote-founder-img"
-            src="brand_assets/notre_équipe_page/Max Kirchbach Gonzalez Directeur Général.jpeg"
+            src="brand_assets/notre_équipe_page/Max Kirchbach Gonzalez Directeur Général.webp"
             alt="Portrait du fondateur de Gestion MKG dans un restaurant Thaïzone, illustrant l'engagement communautaire et le leadership en restauration au Québec."
             loading="lazy"
             width="420"
@@ -1259,7 +1264,7 @@
 
       <div class="portfolio-grid fade-up">
         <a href="/realisations/" class="port-item" style="text-decoration:none;">
-          <img src="brand_assets/website_improvement/opération enfant soleil.jpg" alt="Collecte de fonds Opération Enfant Soleil par Gestion MKG">
+          <img src="brand_assets/website_improvement/opération enfant soleil.webp" alt="Collecte de fonds Opération Enfant Soleil par Gestion MKG">
           <div class="port-overlay">
             <p class="port-caption-cat">Québec · Organismes</p>
             <h3 class="port-caption-title">Opération <em>Enfant Soleil</em></h3>
@@ -1267,7 +1272,7 @@
           </div>
         </a>
         <a href="/realisations/" class="port-item" style="text-decoration:none;">
-          <img src="brand_assets/nos_réalisation_page/yuzu - auberivière.jpg" alt="Don de repas à Lauberivière par Yuzu Sushi">
+          <img src="brand_assets/nos_réalisation_page/yuzu - auberivière.webp" alt="Don de repas à Lauberivière par Yuzu Sushi">
           <div class="port-overlay">
             <p class="port-caption-cat">Québec · Solidarité</p>
             <h3 class="port-caption-title">Don à <em>Lauberivière</em></h3>
@@ -1275,7 +1280,7 @@
           </div>
         </a>
         <a href="/realisations/" class="port-item" style="text-decoration:none;">
-          <img src="brand_assets/website_improvement/boxe mkg.jpg" alt="Combat de boxe caritatif de Max Kirchbach pour les enfants en difficulté">
+          <img src="brand_assets/website_improvement/boxe mkg.webp" alt="Combat de boxe caritatif de Max Kirchbach pour les enfants en difficulté">
           <div class="port-overlay">
             <p class="port-caption-cat">Québec · Événement</p>
             <h3 class="port-caption-title">Boxe <em>caritative</em></h3>
