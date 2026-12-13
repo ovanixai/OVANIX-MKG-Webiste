@@ -1,0 +1,14 @@
+# Gestion MKG
+
+> Gestion MKG gère des franchises de restauration au Québec : des restaurants Thaïzone et Yuzu Sushi. Plus de 10 établissements, une équipe de gérants par succursale, et des contributions à la communauté.
+
+- Site : https://gestionmkg.ca/
+- Courriel : admin@gestionmkg.ca
+
+## Pages
+
+- [Thaïzone](https://gestionmkg.ca/nos-franchises/thaizone/) : les restaurants Thaïzone gérés par Gestion MKG au Québec
+- [Yuzu Sushi](https://gestionmkg.ca/nos-franchises/yuzu-sushi/) : les restaurants Yuzu Sushi gérés par Gestion MKG au Québec
+- [Réalisations](https://gestionmkg.ca/realisations/) : ouvertures de succursales et contributions à la communauté
+- [Notre équipe](https://gestionmkg.ca/notre-equipe/) : la direction et les gérants de chaque succursale, avec leurs courriels
+- [Carrières](https://gestionmkg.ca/carrieres/) : offres d'emploi en restauration au Québec
