@@ -1,0 +1,6 @@
+/* Retouches 2026-12 : l'italique devient du gras en couleur. Chargée avant le style de chaque page. */
+:root { --mkg-dore: #A8822E; --mkg-dore-clair: #D4A547; }
+em, i { font-style: normal !important; }
+:where(h1, h2, h3, h4, .serif, blockquote) em { font-weight: 600; color: var(--mkg-dore); }
+:where(#hero, #quote-section, #cta-strip, #page-hero) :where(h1, h2, h3, .serif, blockquote) em { color: var(--mkg-dore-clair); }
+.nav-franchise-name { font-weight: 600; }
