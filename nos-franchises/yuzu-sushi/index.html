@@ -37,8 +37,8 @@
   <script src="https://cdn.tailwindcss.com" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet"></noscript>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet"></noscript>
 
   <script type="application/ld+json">
   {
@@ -125,6 +125,7 @@
   }
   </script>
 
+  <link rel="stylesheet" href="/assets/retouches.css">
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -539,6 +540,58 @@
     .cross-brand-btn:hover { opacity: 0.82; transform: translateY(-2px); }
     .cross-brand-btn:active { transform: scale(0.97); }
     .cross-brand-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+    /* ── Retouches : entête « Nos restaurants » + logo, photo inclinée à droite ── */
+    #page-hero { height: auto; min-height: 0; display: block; padding: 168px 0 112px; }
+    .fr-grille { position: relative; z-index: 3; max-width: 1360px; margin: 0 auto; padding: 0 64px; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 64px; align-items: center; }
+    .fr-titre { margin: 0; }
+    .fr-titre span { display: block; font-family: 'Playfair Display', serif; font-weight: 400; font-size: clamp(36px, 4.4vw, 60px); line-height: 1.05; letter-spacing: -0.025em; color: #fff; }
+    .fr-titre img { display: block; margin-top: 20px; width: min(100%, 480px); height: auto;  }
+    .fr-texte p { margin-top: 40px; max-width: 26em; font-family: 'DM Sans', sans-serif; font-size: 17px; line-height: 1.8; font-weight: 300; color: rgba(255,255,255,0.72); }
+    .fr-bouton { display: inline-flex; align-items: center; gap: 12px; margin-top: 32px; padding: 15px 28px; background: #D4A547; color: #0e0d0a; text-decoration: none; font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; transition: opacity 0.2s, transform 0.2s; }
+    .fr-bouton:hover { opacity: 0.86; transform: translateY(-2px); }
+    .fr-bouton:focus-visible { outline: 2px solid #D4A547; outline-offset: 3px; }
+    .fr-photo { perspective: 1200px; }
+    .fr-photo figure { margin: 0; aspect-ratio: 1 / 1; overflow: hidden; transform: rotateY(-16deg) rotateX(6deg) rotateZ(2deg); transform-origin: 30% 50%; box-shadow: 0 48px 80px -32px rgba(0,0,0,0.75); transition: transform 0.9s cubic-bezier(0.22,1,0.36,1); will-change: transform; }
+    .fr-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
+    @media (max-width: 900px) {
+      #page-hero { padding: 120px 0 72px; }
+      .fr-grille { grid-template-columns: 1fr; gap: 48px; padding: 0 28px; }
+      .fr-photo { max-width: 320px; }
+    }
+
+    /* ── Retouches : barre de recherche au centre ── */
+    .search-inner { max-width: 1040px; justify-content: center; }
+
+    /* ── Retouches : informations en gras ── */
+    .restaurant-name { font-weight: 600 !important; font-size: 20px !important; }
+    .restaurant-address { font-size: 14px !important; color: #555 !important; font-weight: 400 !important; }
+    .restaurant-phone { font-size: 14px !important; font-weight: 700 !important; color: #111 !important; }
+
+    /* ── Retouches : bande de l'autre bannière, séparée en deux ── */
+    .autre { display: grid; grid-template-columns: 1fr 1fr; min-height: 380px; text-decoration: none; color: #fff; background: #140a10; }
+    .autre-texte { padding: 64px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+    .autre-texte img { height: 36px; width: auto; margin-bottom: 20px; filter: brightness(0) invert(1); }
+    .autre-eyebrow { font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 400; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255,255,255,0.7); margin-bottom: 12px; }
+    .autre-texte h2 { font-family: 'Playfair Display', serif; font-size: clamp(24px, 3vw, 38px); font-weight: 400; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 12px; }
+    .autre-texte h2 em { color: #E91E8C; }
+    .autre-texte p { font-family: 'DM Sans', sans-serif; font-size: 14px; line-height: 1.7; font-weight: 300; color: rgba(255,255,255,0.8); max-width: 420px; margin-bottom: 28px; }
+    .autre .cross-brand-btn { background: #E91E8C; color: #fff; }
+    .autre-porte { position: relative; overflow: hidden; }
+    .autre-porte img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s cubic-bezier(0.22,1,0.36,1); }
+    .autre:hover .autre-porte img { transform: scale(1.04); }
+    .autre-porte--tigre { background: #E81B40 url('/brand_assets/logos/thaizone-tigre-namaste.webp') no-repeat 82% 18% / auto 118%; transition: background-position 0.9s cubic-bezier(0.22,1,0.36,1); }
+    .autre:hover .autre-porte--tigre { background-position: 82% 10%; }
+
+    /* ── Retouches : logo MKG caché en haut de la page, il revient au défilement ── */
+    #main-nav .nav-logo { transition: filter 0.4s ease, opacity 0.4s ease, visibility 0.4s; }
+    #main-nav:not(.solid) .nav-logo { opacity: 0; visibility: hidden; }
+    @media (max-width: 800px) {
+      .autre { grid-template-columns: 1fr; }
+      .autre-porte { min-height: 240px; order: -1; }
+      .autre-texte { padding: 48px 28px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .fr-photo figure { transform: none; } }
   </style>
 </head>
 <body>
@@ -587,12 +640,15 @@
     <div id="hero-bg"></div>
     <div id="hero-bloom"></div>
     <div id="hero-overlay"></div>
-    <div class="hero-logo-wrap fade-up d3">
-      <img src="../../brand_assets/logos/yuzu suhi logo.png" alt="Logo Yuzu Sushi" class="hero-logo" loading="eager">
-    </div>
-    <div class="hero-content">
-      <h1 class="hero-h1 fade-up d1">Nos restaurants <em>Yuzu Sushi</em></h1>
-      <p class="hero-sub fade-up d2">Des sushis premium raffinés et créatifs — à votre portée au Québec.</p>
+    <div class="fr-grille">
+      <div class="fr-texte fade-up d1">
+        <h1 class="fr-titre"><span>Nos restaurants</span><img src="../../brand_assets/logos/yuzu suhi logo.png" alt="Yuzu Sushi" width="813" height="454" loading="eager"></h1>
+        <p>Des sushis premium raffinés et créatifs, à votre portée au Québec.</p>
+        <a href="#directory" class="fr-bouton">Trouver un restaurant <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      </div>
+      <div class="fr-photo fade-up d2">
+        <figure><img src="/brand_assets/yuzu-rouleau-baguettes.webp" alt="Rouleau de sushi Yuzu tenu entre deux baguettes" width="800" height="1000" loading="eager"></figure>
+      </div>
     </div>
   </section>
 
@@ -754,19 +810,18 @@
   </section>
 
   <!-- ═══ CROSS-BRAND CTA ═══ -->
-  <section style="background:#E91E8C url('../../brand_assets/logos/cleaned_perfect.webp') center/cover no-repeat;padding:52px 64px;text-align:center;position:relative;overflow:hidden;">
-    <div style="position:absolute;inset:0;background:rgba(0,0,0,0.52);pointer-events:none;"></div>
-    <div style="position:relative;z-index:1;max-width:560px;margin:0 auto;" class="fade-up">
-      <img src="../../brand_assets/logos/thaizone logo vrai.png" alt="Thaïzone" style="height:36px;width:auto;filter:brightness(0) invert(1);opacity:0.85;margin-bottom:20px;display:block;margin-left:auto;margin-right:auto;">
-      <p style="font-family:'DM Sans',sans-serif;font-size:11px;font-weight:400;letter-spacing:0.22em;text-transform:uppercase;color:rgba(255,255,255,0.65);margin-bottom:12px;">Nos autres franchises</p>
-      <h2 style="font-family:'Playfair Display',serif;font-size:clamp(24px,3vw,38px);font-weight:400;color:#fff;letter-spacing:-0.02em;line-height:1.1;margin-bottom:12px;">Découvrez aussi <em style="font-style:italic;color:#fff;">Thaïzone</em></h2>
-      <p style="font-family:'DM Sans',sans-serif;font-size:14px;line-height:1.7;font-weight:300;color:rgba(255,255,255,0.75);max-width:420px;margin:0 auto 28px;">Une cuisine thaïlandaise urbaine, audacieuse et fraîche — près de chez vous.</p>
-      <a href="/nos-franchises/thaizone/" class="cross-brand-btn">
-        Explorer Thaïzone
-        <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-      </a>
+  <a class="autre" href="/nos-franchises/thaizone/">
+    <div class="autre-texte fade-up">
+      <img src="../../brand_assets/logos/thaizone logo vrai.png" alt="Thaïzone" loading="lazy">
+      <p class="autre-eyebrow">Nos autres franchises</p>
+      <h2>Découvrez aussi <em>Thaïzone</em></h2>
+      <p>Une cuisine thaïlandaise urbaine, audacieuse et fraîche, près de chez vous.</p>
+      <span class="cross-brand-btn">Explorer Thaïzone <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
     </div>
-  </section>
+    <div class="autre-porte autre-porte--tigre" aria-hidden="true">
+      
+    </div>
+  </a>
 
   <!-- ═══ FOOTER ═══ -->
   <footer id="footer">
@@ -856,6 +911,20 @@
         setTimeout(() => el.classList.add('visible'), 80);
       });
     });
+
+
+    /* ── Photo de l'entête : elle se redresse quand on descend et suit le pointeur ── */
+    (function () {
+      var fig = document.querySelector('.fr-photo figure'), zone = document.getElementById('page-hero');
+      if (!fig || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var px = 0, py = 0, sc = 0, attente = false;
+      function poser() { fig.style.transform = 'rotateY(' + (-16 + sc * 16 + px * 8).toFixed(2) + 'deg) rotateX(' + (6 - sc * 6 - py * 6).toFixed(2) + 'deg) rotateZ(' + (2 - sc * 2).toFixed(2) + 'deg)'; }
+      window.addEventListener('scroll', function () {
+        if (attente) return; attente = true;
+        requestAnimationFrame(function () { attente = false; var r = zone.getBoundingClientRect(); sc = Math.min(1, Math.max(0, -r.top / (r.height * 0.6))); poser(); });
+      }, { passive: true });
+      if (window.matchMedia('(hover: hover)').matches) zone.addEventListener('pointermove', function (e) { px = e.clientX / innerWidth - 0.5; py = e.clientY / innerHeight - 0.5; poser(); });
+    })();
 
     /* ── Search & filter ── */
     (function() {
